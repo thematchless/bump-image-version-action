@@ -13,26 +13,33 @@ inputs:
     description: The name of the service defined in the docker-compose.yml
     required: true
   ssh_public_key:
-    description: Remote Docker SSH public key
-    required: true
+    description: Not used anymore. The public key is not needed to connect.
+    required: false
+    deprecationMessage: ssh_public_key is not used anymore and can be removed from your workflow.
   ssh_private_key:
     description: SSH private key used to connect to the docker host
     required: true
   args:
-    description: Deployment command args.
+    description: Deployment command args, e.g. "up -d"
     required: true
   deploy_path:
     description: The path to your docker-compose.yml on the remote docker host
-    required: false
+    required: true
   stack_file_name:
     description: Docker stack file used. Default is docker-compose.yml
     required: false
+    default: docker-compose.yml
   pull_images_first:
     description: Pull docker images before deploying.
     required: false
+    default: 'false'
   remote_host_fingerprint:
-    description: SSH host key fingerprint for verification (optional, recommended for security)
+    description: One or more SSH host key fingerprints (SHA256:...) of the remote host. Required unless insecure_skip_host_key_check is true.
     required: false
+  insecure_skip_host_key_check:
+    description: Connect without verifying the remote host key. Not recommended, allows man-in-the-middle attacks.
+    required: false
+    default: 'false'
 
 runs:
   using: docker
